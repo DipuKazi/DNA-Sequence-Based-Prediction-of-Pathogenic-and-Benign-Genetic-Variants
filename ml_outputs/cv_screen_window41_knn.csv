@@ -1,0 +1,3 @@
+model,cfg_id,params,cv_ap_mean,cv_ap_std,cv_roc_auc_mean,cv_f1_mean
+knn,1,"{""algorithm"": ""brute"", ""metric"": ""cosine"", ""n_components"": 256, ""n_neighbors"": 21, ""weights"": ""distance""}",0.7239055744417382,0.00788952859487092,0.7336399419840978,0.6617587977158602
+knn,0,"{""algorithm"": ""brute"", ""metric"": ""cosine"", ""n_components"": 128, ""n_neighbors"": 11, ""weights"": ""distance""}",0.6727056167378747,0.007032960601018523,0.6901875543176774,0.6236144322994458

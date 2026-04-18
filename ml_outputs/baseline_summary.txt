@@ -1,0 +1,44 @@
+# Thesis ML baseline summary
+
+## Split
+
+- Train: chr1-chr16
+
+- Validation: chr17-chr18
+
+- Final locked test: chr19-chr20
+
+
+## Validation ablation
+
+ window_size         model                                                                                                                               params  threshold  accuracy  balanced_accuracy  precision   recall       f1      mcc       ap   pr_auc  roc_auc   tn   fp   fn   tp  threshold_tuned_f1
+          41 random_forest {"criterion": "gini", "max_depth": null, "max_features": "sqrt", "min_samples_leaf": 2, "min_samples_split": 5, "n_estimators": 250}   0.411307  0.722885           0.722885   0.680698 0.839615 0.751851 0.458438 0.801870 0.801832 0.806287 3152 2048  834 4366            0.751851
+         101 random_forest {"criterion": "gini", "max_depth": null, "max_features": "sqrt", "min_samples_leaf": 2, "min_samples_split": 5, "n_estimators": 250}   0.421155  0.709712           0.709712   0.667950 0.834038 0.741811 0.433023 0.795660 0.795611 0.798201 3044 2156  863 4337            0.741811
+         201 random_forest {"criterion": "gini", "max_depth": null, "max_features": "sqrt", "min_samples_leaf": 2, "min_samples_split": 5, "n_estimators": 250}   0.435875  0.708269           0.708269   0.676903 0.796923 0.732026 0.423245 0.790135 0.790089 0.788516 3222 1978 1056 4144            0.732026
+         401 random_forest   {"criterion": "gini", "max_depth": 40, "max_features": "sqrt", "min_samples_leaf": 2, "min_samples_split": 5, "n_estimators": 400}   0.419300  0.691154           0.691154   0.649025 0.832500 0.729402 0.398565 0.787170 0.787134 0.784797 2859 2341  871 4329            0.729402
+          41        logreg                                                                      {"C": 0.5, "max_iter": 8000, "penalty": "l2", "solver": "saga"}   0.358291  0.648173           0.648173   0.608323 0.832115 0.702834 0.318696 0.754414 0.754352 0.744873 2414 2786  873 4327            0.702834
+          41           svm                                                                                                       {"C": 0.25, "max_iter": 25000}  -0.243801  0.649135           0.649135   0.609549 0.829808 0.702826 0.319883 0.752655 0.752584 0.744578 2436 2764  885 4315            0.702826
+         101        logreg                                           {"C": 1.0, "l1_ratio": 0.25, "max_iter": 10000, "penalty": "elasticnet", "solver": "saga"}   0.369785  0.653365           0.653365   0.614600 0.822500 0.703512 0.325945 0.752649 0.752606 0.743920 2518 2682  923 4277            0.703512
+         101           svm                                                                                                       {"C": 0.25, "max_iter": 25000}  -0.258638  0.645288           0.645288   0.604394 0.841154 0.703385 0.315817 0.751465 0.751419 0.744783 2337 2863  826 4374            0.703385
+         201        logreg                                                                      {"C": 0.5, "max_iter": 8000, "penalty": "l2", "solver": "saga"}   0.353348  0.639808           0.639808   0.601085 0.831346 0.697708 0.302707 0.743493 0.743447 0.732667 2331 2869  877 4323            0.697708
+         201           svm                                                                                                       {"C": 0.25, "max_iter": 25000}  -0.294179  0.630000           0.630000   0.589989 0.852308 0.697294 0.290269 0.741107 0.741057 0.732140 2120 3080  768 4432            0.697294
+         401        logreg                                                                      {"C": 0.5, "max_iter": 8000, "penalty": "l2", "solver": "saga"}   0.365044  0.639423           0.639423   0.603129 0.815385 0.693377 0.297903 0.735664 0.735616 0.725696 2410 2790  960 4240            0.693377
+         401           svm                                                                                                       {"C": 0.25, "max_iter": 25000}  -0.224641  0.643269           0.643269   0.607690 0.808462 0.693844 0.303586 0.733326 0.733275 0.725430 2486 2714  996 4204            0.693844
+          41           knn                            {"algorithm": "brute", "metric": "cosine", "n_components": 256, "n_neighbors": 21, "weights": "distance"}   0.340000  0.649808           0.649808   0.605527 0.859615 0.710539 0.330081 0.730858 0.730889 0.742036 2288 2912  730 4470            0.710539
+          41 decision_tree               {"class_weight": "balanced", "criterion": "entropy", "max_depth": 20, "min_samples_leaf": 10, "min_samples_split": 10}   0.320000  0.686250           0.686250   0.675867 0.715769 0.695246 0.373151 0.726264 0.753621 0.732300 3415 1785 1478 3722            0.695246
+         101 decision_tree                  {"class_weight": "balanced", "criterion": "gini", "max_depth": 20, "min_samples_leaf": 10, "min_samples_split": 10}   0.343333  0.697981           0.697981   0.710231 0.668846 0.688918 0.396635 0.717484 0.737297 0.724305 3781 1419 1722 3478            0.688918
+         201 decision_tree               {"class_weight": "balanced", "criterion": "entropy", "max_depth": 20, "min_samples_leaf": 10, "min_samples_split": 10}   0.250000  0.610673           0.610673   0.578609 0.814615 0.676623 0.242429 0.708040 0.742953 0.709675 2115 3085  964 4236            0.676623
+         401 decision_tree               {"class_weight": "balanced", "criterion": "entropy", "max_depth": 20, "min_samples_leaf": 10, "min_samples_split": 10}   0.336667  0.670769           0.670769   0.661220 0.700385 0.680239 0.342139 0.701398 0.738357 0.706238 3334 1866 1558 3642            0.680239
+         101           knn                            {"algorithm": "brute", "metric": "cosine", "n_components": 256, "n_neighbors": 21, "weights": "distance"}   0.286667  0.580673           0.580673   0.548853 0.906346 0.683688 0.212639 0.653650 0.653500 0.671872 1326 3874  487 4713            0.683688
+         401           knn                            {"algorithm": "brute", "metric": "cosine", "n_components": 256, "n_neighbors": 21, "weights": "distance"}   0.246667  0.535385           0.535385   0.519401 0.947308 0.670934 0.124855 0.629138 0.629024 0.637050  642 4558  274 4926            0.670934
+         201           knn                            {"algorithm": "brute", "metric": "cosine", "n_components": 256, "n_neighbors": 21, "weights": "distance"}   0.283333  0.555962           0.555962   0.532162 0.925962 0.675884 0.166402 0.625151 0.625075 0.644599  967 4233  385 4815            0.675884
+
+
+## Final locked test
+
+        model  window_size                                                                                                                               params  threshold  accuracy  balanced_accuracy  precision   recall       f1      mcc       ap   pr_auc  roc_auc   tn   fp   fn   tp
+random_forest           41 {"criterion": "gini", "max_depth": null, "max_features": "sqrt", "min_samples_leaf": 2, "min_samples_split": 5, "n_estimators": 250}   0.411307  0.705288           0.705288   0.677532 0.783462 0.726657 0.415689 0.773714 0.773669 0.779321 3261 1939 1126 4074
+       logreg           41                                                                      {"C": 0.5, "max_iter": 8000, "penalty": "l2", "solver": "saga"}   0.358291  0.659519           0.659519   0.620026 0.824038 0.707621 0.337851 0.746167 0.746112 0.745119 2574 2626  915 4285
+          svm           41                                                                                                       {"C": 0.25, "max_iter": 25000}  -0.243801  0.661346           0.661346   0.622196 0.821538 0.708105 0.340649 0.745689 0.745633 0.745549 2606 2594  928 4272
+          knn           41                            {"algorithm": "brute", "metric": "cosine", "n_components": 256, "n_neighbors": 21, "weights": "distance"}   0.340000  0.648365           0.648365   0.611698 0.812500 0.697943 0.314139 0.709105 0.709114 0.720860 2518 2682  975 4225
+decision_tree           41               {"class_weight": "balanced", "criterion": "entropy", "max_depth": 20, "min_samples_leaf": 10, "min_samples_split": 10}   0.320000  0.660096           0.660096   0.642576 0.721538 0.679772 0.322638 0.706282 0.727559 0.712557 3113 2087 1448 3752

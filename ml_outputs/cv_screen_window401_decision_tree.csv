@@ -1,0 +1,3 @@
+model,cfg_id,params,cv_ap_mean,cv_ap_std,cv_roc_auc_mean,cv_f1_mean
+decision_tree,1,"{""class_weight"": ""balanced"", ""criterion"": ""entropy"", ""max_depth"": 20, ""min_samples_leaf"": 10, ""min_samples_split"": 10}",0.6936310140925609,0.009081621433972576,0.6994506864829881,0.6346326868758387
+decision_tree,0,"{""class_weight"": ""balanced"", ""criterion"": ""gini"", ""max_depth"": 20, ""min_samples_leaf"": 10, ""min_samples_split"": 10}",0.6917485806876955,0.008680224221681082,0.7026217732988165,0.6456563714044032
